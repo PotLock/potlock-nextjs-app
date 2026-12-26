@@ -4,9 +4,16 @@ export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Close hosted API entry points and every non-read request as well as the UI.
-  if (pathname === "/api" || pathname.startsWith("/api/") || !["GET", "HEAD"].includes(request.method)) {
+  if (
+    pathname === "/api" ||
+    pathname.startsWith("/api/") ||
+    !["GET", "HEAD"].includes(request.method)
+  ) {
     return NextResponse.json(
-      { error: "The hosted POTLOCK app is closed. Source code is available at https://github.com/PotLock/potlock-nextjs-app." },
+      {
+        error:
+          "The hosted POTLOCK app is closed. Source code is available at https://github.com/PotLock/potlock-nextjs-app.",
+      },
       { status: 410, headers: { "Cache-Control": "no-store" } },
     );
   }
