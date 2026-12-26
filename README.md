@@ -1,5 +1,12 @@
 # POTLOCK Next
 
+The hosted POTLOCK frontend is closed for fundraising and wallet actions. This repository remains available to explore, fork, and build on.
+
+`src/pages/_app.tsx` renders the source-code page without mounting wallets, stores, or fundraising screens. Middleware redirects old page links to `/open-source` and returns HTTP 410 for hosted API and non-read requests. These defaults apply to production, staging, testnet, and duplicate deployments built from this commit.
+
+The previous application shell is preserved in `src/layout/active-app.tsx` for independent forks. Re-enabling it requires intentionally replacing both the app boundary and middleware, and configuring your own infrastructure. This change does not pause on-chain contracts or external indexers.
+
+
 POTLOCK frontend application built on NextJS featuring project exploration, pages, donations, and Pots (quadratic funding for now) on the NEAR Blockchain
 
 The backlog to the NextJS App can be found at <https://potlock.org/next-backlog>
