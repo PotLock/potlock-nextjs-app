@@ -20,7 +20,8 @@
     "start": "next start",
     "preview": "next build && next start",
     "test:unit": "vitest run",
-    "prepare": "husky"
+    "prepare": "husky",
+    "test:wind-down": "node --test scripts/test-wind-down.cjs"
   },
   "dependencies": {
     "@builddao/near-social-js": "^1.1.0",

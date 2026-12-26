@@ -1,39 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 
-import { rootPathnames, routeSelectors } from "./pathnames";
-
-export async function middleware(request: NextRequest) {
+export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (pathname.startsWith(`${rootPathnames.PROFILE}/`)) {
-    const lastPathnameSegment = pathname.split("/").at(-1) ?? "noop";
-    const isImplicitAccountId = /^[a-fA-F0-9]{64}$/.test(lastPathnameSegment);
-
-    if (
-      isImplicitAccountId ||
-      lastPathnameSegment.endsWith(".near") ||
-      lastPathnameSegment.endsWith(".testnet")
-    ) {
-      return NextResponse.rewrite(`${request.url}/home`);
-    } else if (
-      lastPathnameSegment.endsWith(".near/") ||
-      lastPathnameSegment.endsWith(".testnet/")
-    ) {
-      return NextResponse.rewrite(`${request.url}home`);
-    }
-  } else if (pathname.startsWith(`${rootPathnames.CAMPAIGN}/`)) {
-    try {
-      const campaignIdOrZero = parseInt(pathname.split("/").at(-1) ?? `${0}`, 10);
-
-      if (!isNaN(campaignIdOrZero) && campaignIdOrZero !== 0) {
-        return NextResponse.rewrite(
-          new URL(routeSelectors.CAMPAIGN_BY_ID_LEADERBOARD(campaignIdOrZero), request.url),
-        );
-      }
-    } finally {
-      /* empty */
-    }
+  // Close hosted API entry points and every non-read request as well as the UI.
+  if (pathname === "/api" || pathname.startsWith("/api/") || !["GET", "HEAD"].includes(request.method)) {
+    return NextResponse.json(
+      { error: "The hosted POTLOCK app is closed. Source code is available at https://github.com/PotLock/potlock-nextjs-app." },
+      { status: 410, headers: { "Cache-Control": "no-store" } },
+    );
   }
 
-  return NextResponse.next();
+  if (pathname === "/open-source") return NextResponse.next();
+
+  // Drop old campaign, account, referral, and wallet callback query parameters.
+  return NextResponse.redirect(new URL("/open-source", request.url), 307);
 }
+
+export const config = {
+  matcher: ["/((?!_next/static|_next/image|assets/|favicon\\.ico|favicon\\.png|logo\\.png).*)"],
+};

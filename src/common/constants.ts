@@ -41,8 +41,8 @@ export const APP_METADATA: Metadata & {
     site: string;
   };
 } = {
-  title: PLATFORM_NAME,
-  description: "Bringing public goods funding to the table, built on NEAR",
+  title: "POTLOCK | Open-Source Funding Stack",
+  description: "Explore and fork POTLOCK’s open-source frontend and smart contracts to build your own funding tools.",
   manifest: "/manifest.json",
 
   icons: {
@@ -52,11 +52,11 @@ export const APP_METADATA: Metadata & {
 
   // Facebook Meta / Twitter Tags
   openGraph: {
-    url: "https://bos.potlock.org/?tab=project&projectId=opact.near",
+    url: "https://potlock.org",
     type: "website",
 
     images: {
-      url: "https://bos.potlock.org/preview.png",
+      url: "https://potlock.org/preview.png",
     },
   },
 
