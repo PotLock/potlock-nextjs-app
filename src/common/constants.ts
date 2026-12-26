@@ -42,7 +42,8 @@ export const APP_METADATA: Metadata & {
   };
 } = {
   title: "POTLOCK | Open-Source Funding Stack",
-  description: "Explore and fork POTLOCK’s open-source frontend and smart contracts to build your own funding tools.",
+  description:
+    "Explore and fork POTLOCK’s open-source frontend and smart contracts to build your own funding tools.",
   manifest: "/manifest.json",
 
   icons: {
